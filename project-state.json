@@ -58,8 +58,8 @@
       "name": "Check-in",
       "wave": 5,
       "folder": "docs/F05-check-in",
-      "status": "pending",
-      "branch": null,
+      "status": "specified",
+      "branch": "feat/F05-check-in",
       "pr": null,
       "latestReport": null,
       "lastEvaluatedCommit": null
