@@ -28,7 +28,7 @@
   # compra pela API: $1=evento $2=corpo JSON → imprime o status; corpo da resposta em $J/api.json
   pbuy() { curl -s -o "$J/api.json" -w "%{http_code}\n" -X POST "$API/api/partner/events/$1/purchases" \
       -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d "$2"; }
-  body() { local e="$1"; printf '{"buyerEmail":"%s","cardNumber":"%s"}' "${2:-comprador$RUN@example.com}" "${3:-4000000000000001}"; }
+  body() { printf '{"buyerEmail":"%s","cardNumber":"%s"}' "${2:-comprador$RUN@example.com}" "${3:-4000000000000001}"; }
   # item do evento $1 na listagem de parceiros (vazio se ausente)
   evj() { curl -s -H "X-Api-Key: $KEY" "$API/api/partner/events" | jq -c --arg id "$1" '.[] | select(.id == $id)'; }
   tkt() { curl -s -H "X-Api-Key: $KEY" "$API/api/partner/tickets/$1"; }
