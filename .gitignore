@@ -1,1 +1,5 @@
 DESAFIO.md
+node_modules/
+dist/
+coverage/
+*.log

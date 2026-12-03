@@ -1,0 +1,78 @@
+# Default project name; COMPOSE_PROJECT_NAME overrides it (isolated environments per worktree).
+name: catraca
+
+x-tz: &tz
+  TZ: America/Sao_Paulo
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      <<: *tz
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      target: runtime
+    init: true
+    environment:
+      <<: *tz
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      SESSION_SECRET: ${SESSION_SECRET:-catraca-dev-session-secret-change-me}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+      start_period: 5s
+
+  db-test:
+    profiles: ["test"]
+    image: postgres:16-alpine
+    environment:
+      <<: *tz
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  gates:
+    profiles: ["test"]
+    build:
+      context: .
+      target: dev
+    environment:
+      <<: *tz
+      NODE_ENV: test
+      NO_COLOR: "1"
+      DATABASE_URL: postgres://catraca:catraca@db-test:5432/catraca_test
+    depends_on:
+      db-test:
+        condition: service_healthy
+    command: ["sh", "-c", "echo '== eslint ==' && npm run lint && echo '== tsc ==' && npm run typecheck && echo '== vitest ==' && npm test"]
+
+volumes:
+  pgdata:
