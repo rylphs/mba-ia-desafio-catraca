@@ -68,45 +68,47 @@ Run the harness **down** command and record it. Leave no containers running that
 
 ### 7. Write the report (new file, immutable)
 
+The report is written in **Brazilian Portuguese (pt-BR)** (project document language); commands, outputs and identifiers stay verbatim. Use the pt-BR template below.
+
 Path: `docs/<ID>-<kebab>/reports/<YYYYMMDD-HHMMSS>-eval.md` (timestamp from step 2, local time). Never overwrite or edit an existing report — if the path exists, add `-2`.
 
 ```markdown
-# Evaluation Report — <ID> <Feature Name>
+# Relatório de Avaliação — <ID> <Nome da Feature>
 
-- **Date:** <ISO date>
-- **Evaluated commit:** `<full sha>` (branch `<branch>`)
-- **Tool:** Claude Code <version> — <fresh subagent | separate CLI session>, no shared context with the implementer
-- **Model:** <model id>
-- **Contract:** `docs/<ID>-<kebab>/contract.md` at the evaluated commit
-- **Verdict:** APPROVED | REJECTED — <passed>/<total> items passed
+- **Data:** <ISO date>
+- **Commit avaliado:** `<full sha>` (branch `<branch>`)
+- **Ferramenta:** Claude Code <version> — <subagente novo | sessão CLI separada>, sem contexto compartilhado com o implementador
+- **Modelo:** <model id>
+- **Contrato:** `docs/<ID>-<kebab>/contract.md` no commit avaliado
+- **Veredito:** APROVADO | REPROVADO — <passed>/<total> itens aprovados
 
-## Summary
+## Resumo
 
-| Item | Title | Verdict |
-|------|-------|---------|
+| Item | Título | Veredito |
+|------|--------|----------|
 | C01 | ... | PASS |
-| C02 | ... | FAIL — <one-line reason> |
+| C02 | ... | FAIL — <motivo em uma linha> |
 
-## Criteria coverage
+## Cobertura dos critérios
 
-| Criterion | Items | Verdict |
-|-----------|-------|---------|
+| Critério | Itens | Veredito |
+|----------|-------|----------|
 | <ID>-AC01 | C01, C02 | FAIL |
 | XF03 [F02→<ID>] | C07 | PASS |
 
-## Environment
+## Ambiente
 
-<down/up commands, exit codes, overrides used (or "none, default mode")>
+<comandos down/up, exit codes, overrides usados (ou "nenhum, modo padrão")>
 
-## Items
+## Itens
 
-### C01 — <title> — PASS
+### C01 — <título> — PASS
 
-**Steps executed:**
+**Passos executados:**
 ```bash
 <command>
 ```
-**Observed:**
+**Observado:**
 ```
 <output>
 ```
@@ -115,12 +117,12 @@ Path: `docs/<ID>-<kebab>/reports/<YYYYMMDD-HHMMSS>-eval.md` (timestamp from step
 ...
 ```
 
-A criterion is PASS only if all its mapped items pass. Verdict is APPROVED only if every item (including `MAP`, if present) is PASS.
+A criterion is PASS only if all its mapped items pass. Verdict is APROVADO only if every item (including `MAP`, if present) is PASS.
 
 ### 8. Update `project-state.json`
 
 Edit only this feature's entry (keep valid JSON, other entries untouched):
-- `"status"`: `"done"` if APPROVED, `"changes_requested"` if REJECTED
+- `"status"`: `"done"` if APROVADO, `"changes_requested"` if REPROVADO
 - `"latestReport"`: the new report path (repo-relative)
 - `"lastEvaluatedCommit"`: EVALUATED_COMMIT
 
@@ -129,13 +131,13 @@ Edit only this feature's entry (keep valid JSON, other entries untouched):
 Stage only the new report (+ its assets folder) and `project-state.json`:
 ```bash
 git add docs/<ID>-<kebab>/reports/<stem>.md docs/<ID>-<kebab>/reports/assets/<stem> project-state.json
-git commit -m "eval(<ID>): <APPROVED|REJECTED> at <short sha>"
+git commit -m "eval(<ID>): <APROVADO|REPROVADO> em <short sha>"
 ```
 The report must be created by exactly this one commit and never touched again (`git log -- <report>` shows a single commit).
 
 ### 10. Return
 
-Reply to the caller with: verdict, report path, the list of FAIL items with one-line reasons. Nothing else — the caller sends failures back to `implement-feature` (fix mode) and dispatches a **new** evaluator afterwards.
+Reply to the caller (in the caller's language) with: verdict, report path, the list of FAIL items with one-line reasons. Nothing else — the caller sends failures back to `implement-feature` (fix mode) and dispatches a **new** evaluator afterwards.
 
 ## RULES
 

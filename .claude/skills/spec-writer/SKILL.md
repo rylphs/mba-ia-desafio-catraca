@@ -18,6 +18,8 @@ Generate implementation-ready technical specifications based on the project's PR
 **Output location:** `docs/<feature-id>-<kebab-name>/spec.md`, `docs/<feature-id>-<kebab-name>/plan.md` and `docs/<feature-id>-<kebab-name>/contract.md`. Evaluation reports will later live in `docs/<feature-id>-<kebab-name>/reports/` (created by `evaluate-feature`, never by this skill).
 - The `<kebab-name>` is derived from the feature's name in the PRD Section 6 (lowercase, spaces → hyphens, special characters removed). Example: `F03. Video Upload` → `docs/F03-video-upload/`.
 
+**Document language:** `spec.md`, `plan.md` and `contract.md` are written in **Brazilian Portuguese (pt-BR)** — prose and headings — unless the user asks otherwise; translate the template's headings (e.g., `Visão Técnica`, `Impacto na Arquitetura`, `Decisões Técnicas`, `Visão dos Componentes`, `Contratos de API`, `Modelo de Dados`, `Estratégia de Testes`; `Plano de Implementação`, `Etapa N`; `Contrato de Avaliação`, `Pré-requisitos de Ambiente`, `Itens`, `Mapeamento de Critérios`, `Não pertencem a este contrato`). Code identifiers, file paths, table/column names, routes, JSON fields and every literal string fixed by the PRD stay exactly as they are. Item fields in the contract: **Tipo**, **Passos**, **Esperado**, **Evidência**.
+
 ---
 
 ## Execution Steps (6 Steps)

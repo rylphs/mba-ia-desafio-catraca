@@ -22,6 +22,27 @@ From the invoking command, you receive:
 
 ---
 
+## DOCUMENT LANGUAGE
+
+The PRD is written in **Brazilian Portuguese (pt-BR)**, the project's document language, unless the user explicitly asks for another language. This applies to all prose and to section/block headings. Use these headings:
+
+| Structure (this skill) | pt-BR heading |
+|---|---|
+| 1. Executive Summary | `## 1. Resumo Executivo` |
+| 2. Problem and Opportunity (The Problem / The Opportunity) | `## 2. Problema e Oportunidade` (`### O Problema` / `### A Oportunidade`) |
+| 3. Target Audience (Primary Users / Behavioral Profile) | `## 3. Público-Alvo` (`### Usuários Principais` / `### Perfil Comportamental`) |
+| 4. Objectives (Product Objectives / Success Metrics) | `## 4. Objetivos` (`### Objetivos do Produto` / `### Métricas de Sucesso`) |
+| 5. User Stories | `## 5. Histórias de Usuário` ("Como <persona>, quero … para …") |
+| 6. Functionalities | `## 6. Funcionalidades` |
+| Consumes / Provides / Core Scope / Full Scope additions / Capabilities / Experience / Error Handling | **Consome** / **Provê** / **Escopo Essencial** / **Adições do Escopo Completo** / **Capacidades** / **Experiência** / **Tratamento de Erros** |
+| 7. Out of Scope | `## 7. Fora de Escopo` |
+| 8. Dependency Graph (Dependency Table / Foundation Features / Execution Waves / Priority levels / Mermaid) | `## 8. Grafo de Dependências` (`### Parte 1: Tabela de Dependências` / `### Parte 2: Features de Fundação` / `### Parte 3: Waves de Execução` / `### Parte 4: Níveis de Prioridade` / `### Parte 5: Diagrama Mermaid`); table columns `# | Feature | Prioridade | Dependências`, root value `Nenhuma` |
+| 9. Acceptance Criteria (Cross-Feature Integration / Rule Traceability) | `## 9. Critérios de Aceite` (`### Integração Cross-Feature` / `### Rastreabilidade das Regras`, table `Regra | Critérios`) |
+
+Identifiers are never translated: feature IDs (`F01`), criterion IDs (`F03-AC01`, `XF04`), rule IDs (`R01`), and everything the brief fixes literally (messages, routes, payloads, status values, error codes). Wherever this skill says "None" in the Dependencies column, write `Nenhuma`. The English examples below illustrate structure only.
+
+---
+
 ## WORK PROCESS (5 PHASES)
 
 ### PHASE 1: Initial Understanding
@@ -47,15 +68,16 @@ Conduct a thorough, structured interview with the user to build a complete and s
 After the interview, summarize the understanding and ask the user to confirm if it is correct. And inform you are ready to generate the PRD.
 
 **Closed-brief mode (short interview):** When PRODUCT_DESCRIPTION is a complete brief — it already fixes personas, business rules, statuses, literal UI messages and/or API contracts — do NOT re-interview what the brief answers. Ask only about decisions the brief explicitly leaves open (typically: feature breakdown, stack, modeling, screens not fixed by the rules), one question at a time, each with a recommended answer. If the user has already answered those decisions in the conversation, skip straight to the summary. In this mode:
-- Everything the brief fixes is **normative and copied verbatim** into the PRD: literal messages (e.g., error/confirmation strings), API routes, payloads, HTTP status codes, error codes, status values and their labels. Never paraphrase or translate them, even though the PRD prose is in English.
-- If the brief numbers its rules (e.g., `R01`…`R13`), keep those IDs untouched and use them for traceability (see Section 9 → Rule Traceability).
+- Everything the brief fixes is **normative and copied verbatim** into the PRD: literal messages (e.g., error/confirmation strings), API routes, payloads, HTTP status codes, error codes, status values and their labels. Never paraphrase or translate them, whatever the PRD's document language is.
+- **The PRD must be self-contained: assume the brief will be discarded after the PRD exists.** Every normative element of the brief — numbered business rules, status definitions, fixed external contracts, simulated-integration behavior — must live in the PRD itself, never only by reference ("see the brief", "step N of the evaluator flow").
+- If the brief numbers its rules (e.g., `R01`…`R13`), reproduce each rule **verbatim, with its ID**, in the Business Rules block at the top of Section 6 (see Section 6 → Business Rules preamble), and use the IDs for traceability (see Section 9 → Rule Traceability).
 - If the brief or the project imposes delivery constraints on the plan (e.g., "at least N features", "at least one wave with two or more features"), design the feature breakdown so the dependency graph satisfies them, and say so in the summary.
 
 ---
 
 ### PHASE 3: PRD Construction
 
-Generate the PRD based on PHASE 2 answers + project context. Do not ask for approval section by section. Write and present the entire PRD at once. Write the entire PRD in English.
+Generate the PRD based on PHASE 2 answers + project context. Do not ask for approval section by section. Write and present the entire PRD at once. Write the entire PRD in the document language (see DOCUMENT LANGUAGE — pt-BR by default).
 
 **Golden Rule:**
 - If user answered something specific: USE their answer
@@ -123,6 +145,9 @@ Group stories by feature using feature IDs:
 - For infrastructure/backend features with no direct user interaction, write stories from the system perspective (e.g., "As the system, I want to automatically process uploaded videos so that transcriptions are available within the SLA")
 
 #### Section 6: Functionalities
+
+**Business Rules preamble (only when the brief has numbered rules or fixed domain definitions):** before F01, open Section 6 with `### Regras de Negócio` (pt-BR; `### Business Rules` in English) reproducing every numbered rule verbatim with its ID and sub-lists, grouped as in the brief, followed by blocks for other normative definitions the brief fixes (e.g., `### Status do Ingresso` as a table label / API value / when it applies). These blocks are the normative source that features, specs and contracts reference by ID. They are part of Section 6, not extra sections.
+
 Structure: F01, F02, F03, etc. Every feature must have at minimum **Capabilities** and **Experience** blocks. All other blocks are conditional — omit them when empty/not applicable.
 
 **1. Consumes** (omit if feature has no functional data dependencies):
@@ -325,6 +350,8 @@ Integration contracts:
 Criteria IDs and rule traceability:
 - [ ] Every criterion in Section 9 has a unique ID (`F<ID>-AC<NN>` or `XF<NN>`)
 - [ ] When the brief has numbered rules: every rule ID appears in at least one criterion's rule list, and the Rule Traceability table matches the criteria exactly
+- [ ] When the brief has numbered rules: each rule is reproduced verbatim, with its ID, in the Business Rules preamble of Section 6
+- [ ] Self-contained: no criterion, metric or capability depends on a reference to the brief or to an external document (e.g., "step 15 of the evaluator flow"); commands and contracts it relies on are written out in the PRD
 - [ ] Literal strings, routes, status values and error codes fixed by the brief appear verbatim (not paraphrased or translated)
 - [ ] Delivery constraints from the brief (minimum number of features, minimum wave width, etc.) are satisfied by Sections 6 and 8
 
@@ -356,7 +383,7 @@ Run the checklist once. If any item fails, correct the PRD and re-run the checkl
 ## FINAL GUIDELINES
 
 **ALWAYS:**
-- Write the entire PRD in English
+- Write the entire PRD in the document language (pt-BR by default), keeping identifiers and the brief's literal strings untouched
 - Consider existing project patterns
 - Include specific numbers (limits, deadlines, quantities)
 - Use feature IDs (F01, F02...) in Sections 5, 6, 8, and 9
@@ -428,11 +455,11 @@ Run the checklist once. If any item fails, correct the PRD and re-run the checkl
 
 ## 1. Executive Summary
 
-[Content in English...]
+[Content in the document language...]
 
 ## 2. Problem and Opportunity
 
-[Content in English...]
+[Content in the document language...]
 
 ## 3. Target Audience
 
@@ -449,7 +476,7 @@ Run the checklist once. If any item fails, correct the PRD and re-run the checkl
 
 ## 4. Objectives
 
-[Content in English...]
+[Content in the document language...]
 
 ## 5. User Stories
 
@@ -550,7 +577,7 @@ Run the checklist once. If any item fails, correct the PRD and re-run the checkl
 
 ## 7. Out of Scope
 
-[Content in English...]
+[Content in the document language...]
 
 ## 8. Dependency Graph
 

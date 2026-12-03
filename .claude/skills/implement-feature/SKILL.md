@@ -24,6 +24,8 @@ The skill only needs to locate three files and one reference source:
 1. **`spec.md`, `plan.md` and `contract.md`** for the target feature. If the input points to a folder, look inside. If it points to a file, look in its parent folder. If it points to an ID or name, search under `docs/` for a folder matching `<ID>-*` or whose name kebab-cases to the given name.
 2. **The PRD**. If explicitly passed, use it. Otherwise, auto-discover: `docs/PRD.md` → `PRD.md` → any top-level `*.md` whose content reads like a product spec. If none found, abort. If multiple are plausible, abort and list them.
 
+**Language:** the chat report and commit message bodies may follow the user's language; code identifiers stay in English. Locate PRD content semantically in pt-BR or English (e.g., `Critérios de Aceite`, `Grafo de Dependências`, `Integração Cross-Feature`).
+
 ## OUTPUT
 
 - **Commits**: one per phase of `plan.md`, on the current branch (no branch creation, no branch switching).
