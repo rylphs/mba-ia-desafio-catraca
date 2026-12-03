@@ -43,11 +43,11 @@ Chave de parceiro (cabeçalho `X-Api-Key`): `catraca-partner-key`
 |---|---|
 | PRD (features, dependências, waves, critérios, regras R01–R13) | [`docs/PRD.md`](docs/PRD.md) |
 | F01 · Fundação, Harness e Contas | [`docs/F01-fundacao-harness-e-contas/`](docs/F01-fundacao-harness-e-contas/) |
-| F02 · Gestão de Eventos e Vitrine | `docs/F02-gestao-de-eventos-e-vitrine/` |
-| F03 · Compra de Ingressos e Gateway Simulado | `docs/F03-compra-de-ingressos-e-gateway-simulado/` |
-| F04 · API de Parceiros | `docs/F04-api-de-parceiros/` |
-| F05 · Check-in | `docs/F05-check-in/` |
-| F06 · Acerto do Cancelamento | `docs/F06-acerto-do-cancelamento/` |
+| F02 · Gestão de Eventos e Vitrine | [`docs/F02-gestao-de-eventos-e-vitrine/`](docs/F02-gestao-de-eventos-e-vitrine/) |
+| F03 · Compra de Ingressos e Gateway Simulado | [`docs/F03-compra-de-ingressos-e-gateway-simulado/`](docs/F03-compra-de-ingressos-e-gateway-simulado/) |
+| F04 · API de Parceiros | [`docs/F04-api-de-parceiros/`](docs/F04-api-de-parceiros/) |
+| F05 · Check-in | [`docs/F05-check-in/`](docs/F05-check-in/) |
+| F06 · Acerto do Cancelamento | [`docs/F06-acerto-do-cancelamento/`](docs/F06-acerto-do-cancelamento/) |
 | F07 · Painel do Evento | `docs/F07-painel-do-evento/` |
 | Estado do projeto | [`project-state.json`](project-state.json) |
 | Porta de entrada dos agentes | [`AGENTS.md`](AGENTS.md) (o [`CLAUDE.md`](CLAUDE.md) aponta para ele) |
@@ -57,7 +57,14 @@ Cada pasta de feature contém `spec.md` (decisões técnicas), `plan.md` (etapas
 
 ### PRs da wave paralela (Wave 5: F05 + F06)
 
-_A preencher quando a Wave 5 for integrada._
+As duas features foram implementadas ao mesmo tempo, cada uma na sua branch e worktree, com ambientes isolados (`catraca-f05`/3105 e `catraca-f06`/3106), e integradas à `main` por PR:
+
+| Feature | PR | Branch | Commits (UTC) |
+|---|---|---|---|
+| F05 · Check-in | [#1](https://github.com/rylphs/mba-ia-desafio-catraca/pull/1) | `feat/F05-check-in` | 15:41 → 15:57 |
+| F06 · Acerto do Cancelamento | [#2](https://github.com/rylphs/mba-ia-desafio-catraca/pull/2) | `feat/F06-acerto-do-cancelamento` | 15:43 → 15:58 |
+
+O primeiro commit de cada PR é anterior ao último commit do outro (lista de commits na aba *Commits* de cada PR). Os conflitos de integração (`src/app.ts`, `AGENTS.md`) foram resolvidos no PR #2, num commit de merge; `./scripts/gates.sh` passou na `main` depois de cada merge.
 
 ## Decisões
 
