@@ -14,11 +14,11 @@
       "name": "Fundação, Harness e Contas",
       "wave": 1,
       "folder": "docs/F01-fundacao-harness-e-contas",
-      "status": "implemented",
+      "status": "done",
       "branch": "main",
       "pr": null,
-      "latestReport": null,
-      "lastEvaluatedCommit": null,
+      "latestReport": "docs/F01-fundacao-harness-e-contas/reports/20261203-103548-eval.md",
+      "lastEvaluatedCommit": "7936e3f54813e389b5c4810c21b0ee6455b9543c",
       "implementedAt": "2026-12-03T10:31:00-03:00"
     },
     "F02": {
