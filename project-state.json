@@ -1,17 +1,25 @@
 {
   "project": "catraca",
   "prd": "docs/PRD.md",
-  "statusFlow": ["pending", "specified", "in_progress", "implemented", "changes_requested", "done"],
+  "statusFlow": [
+    "pending",
+    "specified",
+    "in_progress",
+    "implemented",
+    "changes_requested",
+    "done"
+  ],
   "features": {
     "F01": {
       "name": "Fundação, Harness e Contas",
       "wave": 1,
       "folder": "docs/F01-fundacao-harness-e-contas",
-      "status": "in_progress",
+      "status": "implemented",
       "branch": "main",
       "pr": null,
       "latestReport": null,
-      "lastEvaluatedCommit": null
+      "lastEvaluatedCommit": null,
+      "implementedAt": "2026-12-03T10:31:00-03:00"
     },
     "F02": {
       "name": "Gestão de Eventos e Vitrine",
