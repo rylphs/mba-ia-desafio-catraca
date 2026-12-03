@@ -11,6 +11,8 @@ const envSchema = z
     SESSION_SECRET: z.string().min(16).default('catraca-dev-session-secret-change-me'),
     // Multiplies the simulated gateway delays. Only test environments may shorten them (AGENTS.md, rule 6).
     GATEWAY_DELAY_SCALE: z.coerce.number().positive().default(1),
+    // Partner API key (header X-Api-Key), documented in README.
+    PARTNER_API_KEY: z.string().min(1).default('catraca-partner-key'),
   })
   .superRefine((env, ctx) => {
     if (env.GATEWAY_DELAY_SCALE < 1 && env.NODE_ENV !== 'test') {

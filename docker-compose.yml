@@ -31,6 +31,7 @@ services:
       PORT: "3000"
       DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
       SESSION_SECRET: ${SESSION_SECRET:-catraca-dev-session-secret-change-me}
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-partner-key}
     ports:
       - "${WEB_PORT:-3000}:3000"
     depends_on:

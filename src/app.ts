@@ -15,6 +15,7 @@ import { createEventExtensions, type EventExtensions } from './events/extensions
 import { registerEventOrganizerRoutes } from './events/organizer-routes.js';
 import { registerEventPublicRoutes } from './events/public-routes.js';
 import { registerTicketRoutes } from './tickets/routes.js';
+import { registerPartnerApi } from './partner/routes.js';
 
 export interface AppDeps {
   db: Db;
@@ -67,4 +68,5 @@ function registerRoutes(app: FastifyInstance, db: Db, config: Config, ext: Event
   registerAuthRoutes(app, db);
   registerEventOrganizerRoutes(app, db, ext);
   registerTicketRoutes(app, db, ext, config);
+  registerPartnerApi(app, db, config);
 }
