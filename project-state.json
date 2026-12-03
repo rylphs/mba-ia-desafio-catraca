@@ -80,7 +80,7 @@
       "name": "Painel do Evento",
       "wave": 6,
       "folder": "docs/F07-painel-do-evento",
-      "status": "pending",
+      "status": "specified",
       "branch": null,
       "pr": null,
       "latestReport": null,
