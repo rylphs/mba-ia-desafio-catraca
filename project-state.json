@@ -47,11 +47,11 @@
       "name": "API de Parceiros",
       "wave": 4,
       "folder": "docs/F04-api-de-parceiros",
-      "status": "implemented",
+      "status": "done",
       "branch": "main",
       "pr": null,
-      "latestReport": null,
-      "lastEvaluatedCommit": null,
+      "latestReport": "docs/F04-api-de-parceiros/reports/20261203-122324-eval.md",
+      "lastEvaluatedCommit": "4c05da99aa4a6dfbc3d5e0af2c8456549f3cb2d5",
       "implementedAt": "2026-12-03"
     },
     "F05": {
