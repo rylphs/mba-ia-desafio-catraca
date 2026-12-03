@@ -1,4 +1,3 @@
-import path from 'node:path';
 import Fastify, { type FastifyInstance } from 'fastify';
 import fastifyCookie from '@fastify/cookie';
 import fastifyFormbody from '@fastify/formbody';
@@ -12,6 +11,7 @@ import { registerSessions } from './auth/sessions.js';
 import { registerAuthRoutes } from './auth/routes.js';
 import { registerFlash } from './web/flash.js';
 import { fmt } from './web/format.js';
+import { VIEWS_DIR } from './web/views.js';
 import { registerOrganizerPlaceholder } from './organizer/placeholder.js';
 import { registerMyTicketsPlaceholder } from './tickets/placeholder.js';
 
@@ -21,7 +21,7 @@ export interface AppDeps {
   logger?: boolean;
 }
 
-export const VIEWS_DIR = path.resolve(import.meta.dirname, '..', 'src', 'views');
+export { VIEWS_DIR };
 
 export async function buildApp({ db, config, logger = false }: AppDeps): Promise<FastifyInstance> {
   const app = Fastify({ logger, trustProxy: true });

@@ -18,10 +18,30 @@ export interface SessionsTable {
   expires_at: ColumnType<Date, Date | string, Date | string>;
 }
 
+export type EventStatus = 'draft' | 'published' | 'cancelled';
+
+export interface EventsTable {
+  id: string;
+  organizer_id: string;
+  name: string;
+  starts_at: ColumnType<Date, Date | string, Date | string>;
+  venue: string;
+  capacity: number;
+  price_cents: number;
+  status: ColumnType<EventStatus, EventStatus | undefined, EventStatus>;
+  /** Pending + confirmed tickets. Maintained by the purchase flow (F03) and the cancellation settlement (F06). */
+  occupied_seats: ColumnType<number, number | undefined, number>;
+  created_at: ColumnType<Date, Date | string | undefined, never>;
+  updated_at: ColumnType<Date, Date | string | undefined, Date | string>;
+  published_at: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
+  cancelled_at: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
+}
+
 /** Database interface. Later features add their tables here. */
 export interface Database {
   users: UsersTable;
   sessions: SessionsTable;
+  events: EventsTable;
 }
 
 // Re-exported for later tables that use serial/generated columns.
