@@ -68,8 +68,8 @@
       "name": "Acerto do Cancelamento",
       "wave": 5,
       "folder": "docs/F06-acerto-do-cancelamento",
-      "status": "pending",
-      "branch": null,
+      "status": "specified",
+      "branch": "feat/F06-acerto-do-cancelamento",
       "pr": null,
       "latestReport": null,
       "lastEvaluatedCommit": null
