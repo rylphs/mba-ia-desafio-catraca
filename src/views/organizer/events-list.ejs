@@ -1,0 +1,20 @@
+<h1>Meus eventos</h1>
+<p><a href="/organizer/events/new">Novo evento</a></p>
+<% if (events.length === 0) { %>
+  <p>Você ainda não tem eventos.</p>
+<% } else { %>
+  <table>
+    <thead><tr><th>Nome</th><th>Data</th><th>Status</th><th>Lotação</th><th>Preço</th></tr></thead>
+    <tbody>
+      <% events.forEach(function (e) { %>
+        <tr>
+          <td><a href="/organizer/events/<%= e.id %>"><%= e.name %></a></td>
+          <td><%= fmt.dateTime(e.starts_at) %></td>
+          <td><%= eventStatusLabel(e.status) %></td>
+          <td><%= e.capacity %></td>
+          <td><%= fmt.money(e.price_cents) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

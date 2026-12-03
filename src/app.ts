@@ -12,18 +12,21 @@ import { registerAuthRoutes } from './auth/routes.js';
 import { registerFlash } from './web/flash.js';
 import { fmt } from './web/format.js';
 import { VIEWS_DIR } from './web/views.js';
-import { registerOrganizerPlaceholder } from './organizer/placeholder.js';
+import { createEventExtensions, type EventExtensions } from './events/extensions.js';
+import { registerEventOrganizerRoutes } from './events/organizer-routes.js';
 import { registerMyTicketsPlaceholder } from './tickets/placeholder.js';
 
 export interface AppDeps {
   db: Db;
   config: Config;
   logger?: boolean;
+  /** Extension points of the event pages (tests may pass their own). */
+  extensions?: EventExtensions;
 }
 
 export { VIEWS_DIR };
 
-export async function buildApp({ db, config, logger = false }: AppDeps): Promise<FastifyInstance> {
+export async function buildApp({ db, config, logger = false, extensions }: AppDeps): Promise<FastifyInstance> {
   const app = Fastify({ logger, trustProxy: true });
 
   await app.register(fastifyCookie, { secret: config.SESSION_SECRET });
@@ -38,7 +41,7 @@ export async function buildApp({ db, config, logger = false }: AppDeps): Promise
 
   registerSessions(app, db);
   registerFlash(app);
-  registerRoutes(app, db);
+  registerRoutes(app, db, extensions ?? createEventExtensions());
 
   app.setNotFoundHandler(async (_request, reply) => {
     return reply.code(404).viewAsync('error.ejs', { title: 'Página não encontrada', message: 'Página não encontrada' });
@@ -54,11 +57,14 @@ export async function buildApp({ db, config, logger = false }: AppDeps): Promise
   return app;
 }
 
-/** Route registration point. Each feature adds its routes here. */
-function registerRoutes(app: FastifyInstance, db: Db): void {
+/**
+ * Route registration point. Each feature adds its routes here and plugs into the
+ * event pages through `ext` (sections and cancellation hooks, see src/events/extensions.ts).
+ */
+function registerRoutes(app: FastifyInstance, db: Db, ext: EventExtensions): void {
   registerHealthRoutes(app, db);
   registerHomeRoutes(app, db);
   registerAuthRoutes(app, db);
-  registerOrganizerPlaceholder(app);
+  registerEventOrganizerRoutes(app, db, ext);
   registerMyTicketsPlaceholder(app);
 }

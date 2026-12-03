@@ -7,6 +7,7 @@ import { createDb, type Db } from '../../src/db/database.js';
 import type { Role } from '../../src/db/schema.js';
 import { hashPassword } from '../../src/auth/passwords.js';
 import { newId } from '../../src/lib/ids.js';
+import type { EventExtensions } from '../../src/events/extensions.js';
 
 export const testConfig: Config = loadConfig({ ...process.env, NODE_ENV: 'test' });
 
@@ -24,8 +25,8 @@ export function getTestDb(): Db {
   return sharedDb;
 }
 
-export async function buildTestApp(): Promise<FastifyInstance> {
-  const app = await buildApp({ db: getTestDb(), config: testConfig });
+export async function buildTestApp(opts: { extensions?: EventExtensions } = {}): Promise<FastifyInstance> {
+  const app = await buildApp({ db: getTestDb(), config: testConfig, extensions: opts.extensions });
   await app.ready();
   return app;
 }

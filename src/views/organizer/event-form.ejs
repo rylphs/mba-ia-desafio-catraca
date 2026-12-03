@@ -1,0 +1,15 @@
+<% if (errors.length > 0) { %>
+  <ul class="error" role="alert">
+    <% errors.forEach(function (msg) { %><li><%= msg %></li><% }) %>
+  </ul>
+<% } %>
+<label for="name">Nome</label>
+<input id="name" name="name" value="<%= values.name %>" maxlength="120" required>
+<label for="startsAt">Data e hora de início</label>
+<input id="startsAt" name="startsAt" type="datetime-local" value="<%= values.startsAt %>" required>
+<label for="venue">Local</label>
+<input id="venue" name="venue" value="<%= values.venue %>" maxlength="200" required>
+<label for="capacity">Lotação</label>
+<input id="capacity" name="capacity" value="<%= values.capacity %>" inputmode="numeric" required>
+<label for="price">Preço (R$)</label>
+<input id="price" name="price" value="<%= values.price %>" inputmode="decimal" placeholder="100,00" required>

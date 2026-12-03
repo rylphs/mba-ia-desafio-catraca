@@ -1,0 +1,40 @@
+<p><a href="/organizer/events">← Meus eventos</a></p>
+<h1><%= event.name %> <small class="status status-<%= event.status %>"><%= statusLabel %></small></h1>
+
+<section class="event-details">
+  <table>
+    <tr><th>Data e hora</th><td><%= fmt.dateTime(event.starts_at) %></td></tr>
+    <tr><th>Local</th><td><%= event.venue %></td></tr>
+    <tr><th>Lotação</th><td><%= event.capacity %></td></tr>
+    <tr><th>Preço</th><td><%= fmt.money(event.price_cents) %></td></tr>
+    <tr><th>Vagas ocupadas</th><td><%= event.occupied_seats %></td></tr>
+  </table>
+</section>
+
+<section class="event-actions">
+  <% if (event.status === 'draft') { %>
+    <form method="post" action="/organizer/events/<%= event.id %>/publish">
+      <button type="submit">Publicar</button>
+    </form>
+  <% } else if (event.status === 'published') { %>
+    <form method="post" action="/organizer/events/<%= event.id %>/cancel" onsubmit="return confirm('Cancelar este evento? Esta ação é irreversível.')">
+      <button type="submit">Cancelar evento</button>
+    </form>
+  <% } %>
+</section>
+
+<section class="event-edit">
+  <h2>Editar evento</h2>
+  <% if (event.status === 'cancelled') { %>
+    <p class="error">Evento cancelado — edição indisponível</p>
+  <% } else { %>
+    <form method="post" action="/organizer/events/<%= event.id %>/edit" novalidate>
+      <%- include('event-form.ejs') %>
+      <div><button type="submit">Salvar alterações</button></div>
+    </form>
+  <% } %>
+</section>
+
+<% sections.forEach(function (html) { %>
+  <%- html %>
+<% }) %>
