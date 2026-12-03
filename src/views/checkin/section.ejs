@@ -1,0 +1,12 @@
+<section class="checkin">
+  <style>.checkin-result { font-size: 1.4rem; font-weight: 700; padding: .6rem .9rem; border-radius: 4px; background: #fdecea; border: 1px solid #f5c2c0; } .checkin-result.checkin-ok { background: #e8f5e9; border-color: #a5d6a7; }</style>
+  <h2>Check-in</h2>
+  <% if (result) { %>
+  <p class="checkin-result<%= result.outcome === 'admitted' ? ' checkin-ok' : '' %>" data-checkin-result="<%= result.outcome %>" role="status"><%= result.message %></p>
+  <% } %>
+  <form method="post" action="/organizer/events/<%= event.id %>/check-in">
+    <label for="checkin-code">Código do ingresso</label>
+    <input id="checkin-code" name="code" value="<%= code %>" autocomplete="off" autocapitalize="characters" autofocus>
+    <div><button type="submit">Validar</button></div>
+  </form>
+</section>
