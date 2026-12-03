@@ -25,11 +25,12 @@
       "name": "Gestão de Eventos e Vitrine",
       "wave": 2,
       "folder": "docs/F02-gestao-de-eventos-e-vitrine",
-      "status": "specified",
-      "branch": null,
+      "status": "implemented",
+      "branch": "main",
       "pr": null,
       "latestReport": null,
-      "lastEvaluatedCommit": null
+      "lastEvaluatedCommit": null,
+      "implementedAt": "2026-12-03T11:02:17-03:00"
     },
     "F03": {
       "name": "Compra de Ingressos e Gateway Simulado",
