@@ -1,0 +1,12 @@
+<section class="dashboard">
+  <style>.dashboard dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .75rem; } .dashboard dl div { border: 1px solid #eee; border-radius: 6px; padding: .5rem .75rem; } .dashboard dt { font-size: .85rem; color: #555; } .dashboard dd { margin: .2rem 0 0; font-size: 1.4rem; font-weight: 700; }</style>
+  <h2>Painel</h2>
+  <dl>
+    <div><dt>Confirmados</dt><dd data-metric="confirmed"><%= metrics.confirmed %></dd></div>
+    <div><dt>Pendentes</dt><dd data-metric="pending"><%= metrics.pending %></dd></div>
+    <div><dt>Check-ins</dt><dd data-metric="checkins"><%= metrics.checkins %></dd></div>
+    <div><dt>Vagas disponíveis</dt><dd data-metric="available"><%= metrics.available %></dd></div>
+    <div><dt>Receita</dt><dd data-metric="revenue"><%= fmt.money(metrics.revenueCents) %></dd></div>
+    <div><dt>Estornados</dt><dd data-metric="refunded"><%= metrics.refunded %></dd></div>
+  </dl>
+</section>
