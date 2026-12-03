@@ -1,0 +1,77 @@
+{
+  "project": "catraca",
+  "prd": "docs/PRD.md",
+  "statusFlow": ["pending", "specified", "in_progress", "implemented", "changes_requested", "done"],
+  "features": {
+    "F01": {
+      "name": "Fundação, Harness e Contas",
+      "wave": 1,
+      "folder": "docs/F01-fundacao-harness-e-contas",
+      "status": "in_progress",
+      "branch": "main",
+      "pr": null,
+      "latestReport": null,
+      "lastEvaluatedCommit": null
+    },
+    "F02": {
+      "name": "Gestão de Eventos e Vitrine",
+      "wave": 2,
+      "folder": "docs/F02-gestao-de-eventos-e-vitrine",
+      "status": "pending",
+      "branch": null,
+      "pr": null,
+      "latestReport": null,
+      "lastEvaluatedCommit": null
+    },
+    "F03": {
+      "name": "Compra de Ingressos e Gateway Simulado",
+      "wave": 3,
+      "folder": "docs/F03-compra-de-ingressos-e-gateway-simulado",
+      "status": "pending",
+      "branch": null,
+      "pr": null,
+      "latestReport": null,
+      "lastEvaluatedCommit": null
+    },
+    "F04": {
+      "name": "API de Parceiros",
+      "wave": 4,
+      "folder": "docs/F04-api-de-parceiros",
+      "status": "pending",
+      "branch": null,
+      "pr": null,
+      "latestReport": null,
+      "lastEvaluatedCommit": null
+    },
+    "F05": {
+      "name": "Check-in",
+      "wave": 5,
+      "folder": "docs/F05-check-in",
+      "status": "pending",
+      "branch": null,
+      "pr": null,
+      "latestReport": null,
+      "lastEvaluatedCommit": null
+    },
+    "F06": {
+      "name": "Acerto do Cancelamento",
+      "wave": 5,
+      "folder": "docs/F06-acerto-do-cancelamento",
+      "status": "pending",
+      "branch": null,
+      "pr": null,
+      "latestReport": null,
+      "lastEvaluatedCommit": null
+    },
+    "F07": {
+      "name": "Painel do Evento",
+      "wave": 6,
+      "folder": "docs/F07-painel-do-evento",
+      "status": "pending",
+      "branch": null,
+      "pr": null,
+      "latestReport": null,
+      "lastEvaluatedCommit": null
+    }
+  }
+}
