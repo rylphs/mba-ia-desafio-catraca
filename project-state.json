@@ -36,11 +36,11 @@
       "name": "Compra de Ingressos e Gateway Simulado",
       "wave": 3,
       "folder": "docs/F03-compra-de-ingressos-e-gateway-simulado",
-      "status": "implemented",
+      "status": "done",
       "branch": "main",
       "pr": null,
-      "latestReport": null,
-      "lastEvaluatedCommit": null,
+      "latestReport": "docs/F03-compra-de-ingressos-e-gateway-simulado/reports/20261203-113734-eval.md",
+      "lastEvaluatedCommit": "50398213645d5811bbab84a7cad17147b2d8bf84",
       "implementedAt": "2026-12-03T11:37:17-03:00"
     },
     "F04": {
