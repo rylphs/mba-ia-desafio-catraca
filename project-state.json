@@ -25,11 +25,11 @@
       "name": "Gestão de Eventos e Vitrine",
       "wave": 2,
       "folder": "docs/F02-gestao-de-eventos-e-vitrine",
-      "status": "implemented",
+      "status": "done",
       "branch": "main",
       "pr": null,
-      "latestReport": null,
-      "lastEvaluatedCommit": null,
+      "latestReport": "docs/F02-gestao-de-eventos-e-vitrine/reports/20261203-110238-eval.md",
+      "lastEvaluatedCommit": "0a2347f78fc552194ab5dc0f1e8910449032819b",
       "implementedAt": "2026-12-03T11:02:17-03:00"
     },
     "F03": {
