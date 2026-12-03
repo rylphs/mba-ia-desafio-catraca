@@ -36,11 +36,12 @@
       "name": "Compra de Ingressos e Gateway Simulado",
       "wave": 3,
       "folder": "docs/F03-compra-de-ingressos-e-gateway-simulado",
-      "status": "specified",
-      "branch": null,
+      "status": "implemented",
+      "branch": "main",
       "pr": null,
       "latestReport": null,
-      "lastEvaluatedCommit": null
+      "lastEvaluatedCommit": null,
+      "implementedAt": "2026-12-03T11:37:17-03:00"
     },
     "F04": {
       "name": "API de Parceiros",
