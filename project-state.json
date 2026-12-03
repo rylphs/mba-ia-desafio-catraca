@@ -58,11 +58,11 @@
       "name": "Check-in",
       "wave": 5,
       "folder": "docs/F05-check-in",
-      "status": "implemented",
+      "status": "done",
       "branch": "feat/F05-check-in",
       "pr": null,
-      "latestReport": null,
-      "lastEvaluatedCommit": null,
+      "latestReport": "docs/F05-check-in/reports/20261203-125346-eval.md",
+      "lastEvaluatedCommit": "9ad8834eaf1233e29cd0f2ea0f1b441460e9ac72",
       "implementedAt": "2026-12-03"
     },
     "F06": {
