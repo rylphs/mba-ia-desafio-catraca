@@ -36,7 +36,7 @@
       "name": "Compra de Ingressos e Gateway Simulado",
       "wave": 3,
       "folder": "docs/F03-compra-de-ingressos-e-gateway-simulado",
-      "status": "pending",
+      "status": "specified",
       "branch": null,
       "pr": null,
       "latestReport": null,
