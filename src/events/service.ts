@@ -17,7 +17,7 @@ export const EVENT_ACTION_MESSAGES = {
   created: 'Evento criado como rascunho',
   updated: 'Evento atualizado',
   published: 'Evento publicado',
-  cancelledOk: 'Evento cancelado',
+  cancelledOk: 'Evento cancelado. Ingressos confirmados foram estornados e pendentes foram cancelados.',
   cancelFailed: 'Não foi possível cancelar o evento. Tente novamente.',
 } as const;
 
