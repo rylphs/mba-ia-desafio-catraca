@@ -47,11 +47,12 @@
       "name": "API de Parceiros",
       "wave": 4,
       "folder": "docs/F04-api-de-parceiros",
-      "status": "specified",
-      "branch": null,
+      "status": "implemented",
+      "branch": "main",
       "pr": null,
       "latestReport": null,
-      "lastEvaluatedCommit": null
+      "lastEvaluatedCommit": null,
+      "implementedAt": "2026-12-03"
     },
     "F05": {
       "name": "Check-in",
