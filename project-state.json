@@ -58,11 +58,12 @@
       "name": "Check-in",
       "wave": 5,
       "folder": "docs/F05-check-in",
-      "status": "specified",
+      "status": "implemented",
       "branch": "feat/F05-check-in",
       "pr": null,
       "latestReport": null,
-      "lastEvaluatedCommit": null
+      "lastEvaluatedCommit": null,
+      "implementedAt": "2026-12-03"
     },
     "F06": {
       "name": "Acerto do Cancelamento",
