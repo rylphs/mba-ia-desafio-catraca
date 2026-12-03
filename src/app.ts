@@ -8,6 +8,12 @@ import type { Config } from './config.js';
 import type { Db } from './db/database.js';
 import { registerHealthRoutes } from './routes/health.js';
 import { registerHomeRoutes } from './routes/home.js';
+import { registerSessions } from './auth/sessions.js';
+import { registerAuthRoutes } from './auth/routes.js';
+import { registerFlash } from './web/flash.js';
+import { fmt } from './web/format.js';
+import { registerOrganizerPlaceholder } from './organizer/placeholder.js';
+import { registerMyTicketsPlaceholder } from './tickets/placeholder.js';
 
 export interface AppDeps {
   db: Db;
@@ -27,9 +33,11 @@ export async function buildApp({ db, config, logger = false }: AppDeps): Promise
     root: VIEWS_DIR,
     layout: 'layout.ejs',
     production: config.NODE_ENV === 'production',
-    defaultContext: { user: null, flash: null, title: 'Catraca' },
+    defaultContext: { user: null, flash: null, title: 'Catraca', fmt },
   });
 
+  registerSessions(app, db);
+  registerFlash(app);
   registerRoutes(app, db);
 
   app.setNotFoundHandler(async (_request, reply) => {
@@ -50,4 +58,7 @@ export async function buildApp({ db, config, logger = false }: AppDeps): Promise
 function registerRoutes(app: FastifyInstance, db: Db): void {
   registerHealthRoutes(app, db);
   registerHomeRoutes(app, db);
+  registerAuthRoutes(app, db);
+  registerOrganizerPlaceholder(app);
+  registerMyTicketsPlaceholder(app);
 }

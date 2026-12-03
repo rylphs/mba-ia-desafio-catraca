@@ -71,3 +71,28 @@ export async function createUser(
     .execute();
   return user;
 }
+
+/**
+ * Builds a Cookie header from the Set-Cookie headers of an inject() response.
+ * inject() exposes decoded values, so they are re-encoded here exactly like a
+ * browser echoes the raw Set-Cookie value back (signatures cover the raw value).
+ */
+export function cookieHeader(res: { cookies: Array<{ name: string; value: string }> }, previous = ''): string {
+  const jar = new Map<string, string>();
+  for (const part of previous.split('; ').filter(Boolean)) {
+    const i = part.indexOf('=');
+    jar.set(part.slice(0, i), part.slice(i + 1));
+  }
+  for (const c of res.cookies) {
+    if (c.value === '') jar.delete(c.name);
+    else jar.set(c.name, encodeURIComponent(c.value));
+  }
+  return [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
+}
+
+/** Logs in through POST /login and returns the Cookie header for later requests. */
+export async function loginAs(app: FastifyInstance, email: string, password = 'segredo123'): Promise<string> {
+  const res = await app.inject({ method: 'POST', url: '/login', payload: { email, password } });
+  if (res.statusCode !== 302) throw new Error(`login failed for ${email}: ${res.statusCode}`);
+  return cookieHeader(res);
+}
