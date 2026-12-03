@@ -80,11 +80,12 @@
       "name": "Painel do Evento",
       "wave": 6,
       "folder": "docs/F07-painel-do-evento",
-      "status": "specified",
-      "branch": null,
+      "status": "implemented",
+      "branch": "main",
       "pr": null,
       "latestReport": null,
-      "lastEvaluatedCommit": null
+      "lastEvaluatedCommit": null,
+      "implementedAt": "2026-12-03"
     }
   }
 }
