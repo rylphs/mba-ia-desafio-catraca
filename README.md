@@ -48,8 +48,9 @@ Chave de parceiro (cabeçalho `X-Api-Key`): `catraca-partner-key`
 | F04 · API de Parceiros | [`docs/F04-api-de-parceiros/`](docs/F04-api-de-parceiros/) |
 | F05 · Check-in | [`docs/F05-check-in/`](docs/F05-check-in/) |
 | F06 · Acerto do Cancelamento | [`docs/F06-acerto-do-cancelamento/`](docs/F06-acerto-do-cancelamento/) |
-| F07 · Painel do Evento | `docs/F07-painel-do-evento/` |
+| F07 · Painel do Evento | [`docs/F07-painel-do-evento/`](docs/F07-painel-do-evento/) |
 | Estado do projeto | [`project-state.json`](project-state.json) |
+| Verificação final (roteiro completo na `main`, 78 critérios) | [`docs/verificacao-final.md`](docs/verificacao-final.md) |
 | Porta de entrada dos agentes | [`AGENTS.md`](AGENTS.md) (o [`CLAUDE.md`](CLAUDE.md) aponta para ele) |
 | Skills do fluxo SDD | [`.claude/skills/`](.claude/skills/) |
 
