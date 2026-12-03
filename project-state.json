@@ -68,11 +68,12 @@
       "name": "Acerto do Cancelamento",
       "wave": 5,
       "folder": "docs/F06-acerto-do-cancelamento",
-      "status": "specified",
+      "status": "implemented",
       "branch": "feat/F06-acerto-do-cancelamento",
       "pr": null,
       "latestReport": null,
-      "lastEvaluatedCommit": null
+      "lastEvaluatedCommit": null,
+      "implementedAt": "2026-12-03"
     },
     "F07": {
       "name": "Painel do Evento",
