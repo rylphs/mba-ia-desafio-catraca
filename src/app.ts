@@ -14,7 +14,7 @@ import { VIEWS_DIR } from './web/views.js';
 import { createEventExtensions, type EventExtensions } from './events/extensions.js';
 import { registerEventOrganizerRoutes } from './events/organizer-routes.js';
 import { registerEventPublicRoutes } from './events/public-routes.js';
-import { registerMyTicketsPlaceholder } from './tickets/placeholder.js';
+import { registerTicketRoutes } from './tickets/routes.js';
 
 export interface AppDeps {
   db: Db;
@@ -41,7 +41,7 @@ export async function buildApp({ db, config, logger = false, extensions }: AppDe
 
   registerSessions(app, db);
   registerFlash(app);
-  registerRoutes(app, db, extensions ?? createEventExtensions());
+  registerRoutes(app, db, config, extensions ?? createEventExtensions());
 
   app.setNotFoundHandler(async (_request, reply) => {
     return reply.code(404).viewAsync('error.ejs', { title: 'Página não encontrada', message: 'Página não encontrada' });
@@ -61,10 +61,10 @@ export async function buildApp({ db, config, logger = false, extensions }: AppDe
  * Route registration point. Each feature adds its routes here and plugs into the
  * event pages through `ext` (sections and cancellation hooks, see src/events/extensions.ts).
  */
-function registerRoutes(app: FastifyInstance, db: Db, ext: EventExtensions): void {
+function registerRoutes(app: FastifyInstance, db: Db, config: Config, ext: EventExtensions): void {
   registerHealthRoutes(app, db);
   registerEventPublicRoutes(app, db, ext);
   registerAuthRoutes(app, db);
   registerEventOrganizerRoutes(app, db, ext);
-  registerMyTicketsPlaceholder(app);
+  registerTicketRoutes(app, db, ext, config);
 }

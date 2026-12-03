@@ -1,0 +1,23 @@
+<h1>Meus ingressos</h1>
+<% if (tickets.length === 0) { %>
+  <p>Você ainda não comprou ingressos.</p>
+<% } else { %>
+  <p>Recarregue a página para ver o status mais recente.</p>
+  <table>
+    <thead>
+      <tr><th>Evento</th><th>Data</th><th>Status</th><th>Código</th><th>Valor pago</th><th>Check-in</th></tr>
+    </thead>
+    <tbody>
+      <% tickets.forEach(function (t) { %>
+        <tr data-code="<%= t.code %>">
+          <td><%= t.event_name %></td>
+          <td><%= fmt.dateTime(t.starts_at) %></td>
+          <td class="status status-<%= t.status %>"><%= ticketStatusLabel(t.status) %></td>
+          <td><code><%= t.code %></code></td>
+          <td><%= fmt.money(t.price_paid_cents) %></td>
+          <td><%= t.checked_in_at ? 'sim' : 'não' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

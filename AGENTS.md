@@ -46,6 +46,11 @@ Pré-requisitos no host: Docker (com Compose v2), Git e Node.js LTS. Todo o rest
   - `ext.managementSections.push({ id, order, template, load })` → seção na página de gestão `/organizer/events/{id}` (check-in F05, painel F07);
   - `ext.cancellationHooks.push(async (trx, event) => …)` → roda na mesma transação do cancelamento, depois do status `cancelled`; se lançar erro, o cancelamento inteiro é desfeito (acerto dos ingressos, F06).
   - `template` é um caminho sob `src/views`, renderizado com `{ event, user, fmt, ...await load(ctx), ...sectionData[id] }`. Para responder a um POST da sua seção, use `loadOwnedEventOr404(db, request, reply)` + `renderManagePage({ ..., sectionData })` (`src/events/manage-page.ts`) ou `renderPublicEventPage` (`src/events/public-routes.ts`).
+- **Compra e ingressos** (`src/tickets/`): `purchaseTicket(db, { eventId, buyer: { userId } | { email }, channel, cardNumber }, { delayScale: config.GATEWAY_DELAY_SCALE })` é o **único** caminho de compra (vitrine e API de parceiros). Ele devolve `{ ok: true, ticket }` ou `{ ok: false, reason: 'invalid_card' | 'sold_out' | 'event_not_available' }`. Vagas disponíveis só via `availableSeats(event)`.
+  - Invariante: `events.occupied_seats` = ingressos `pending` + `confirmed`. Quem muda o status de um ingresso de/para esses dois mantém o contador na mesma transação.
+  - Ordem de locks: **linha do evento primeiro, depois os ingressos** (compra, resolução do gateway e cancelamento seguem essa ordem; quebrar a ordem causa deadlock ou corrida).
+  - Respostas do gateway: só alteram ingressos `WHERE status = 'pending'` (`applyGatewayResponse`/`resolveTicket`); o worker (`startGatewayWorker`, ligado em `src/server.ts`) aplica as tentativas vencidas de `payment_attempts` a cada 250 ms.
+  - Testes: `tests/helpers/tickets.ts` (`buyAs`, `buyTicket`, `CARDS`, `resolveAllDue`). `buildApp` nunca liga o worker; `GATEWAY_DELAY_SCALE < 1` só é aceito com `NODE_ENV=test`.
 - Datas digitadas em `datetime-local` são `America/Sao_Paulo` com offset fixo `-03:00` (`src/events/time.ts`: `parseLocalDateTime`, `toLocalInputValue`, `toIsoWithOffset`).
 - Testes: `tests/**/*.test.ts`, helpers em `tests/helpers/app.ts` (`buildTestApp({ extensions? })`, `resetDb`, `createUser`, `loginAs`, `cookieHeader`) e `tests/helpers/events.ts` (`createEvent`, `eventForm`, `futureLocal`).
 

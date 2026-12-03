@@ -1,0 +1,14 @@
+<section class="purchase">
+  <h2>Ingressos</h2>
+  <p class="seats">Vagas disponíveis: <%= available %></p>
+  <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+  <% if (available > 0) { %>
+    <form method="post" action="/events/<%= event.id %>/purchase">
+      <label for="cardNumber">Número do cartão</label>
+      <input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="4000 0000 0000 0001">
+      <div><button type="submit">Comprar ingresso</button></div>
+    </form>
+  <% } else { %>
+    <p class="sold-out">Ingressos esgotados</p>
+  <% } %>
+</section>
