@@ -16,6 +16,7 @@ import { registerEventOrganizerRoutes } from './events/organizer-routes.js';
 import { registerEventPublicRoutes } from './events/public-routes.js';
 import { registerTicketRoutes } from './tickets/routes.js';
 import { registerPartnerApi } from './partner/routes.js';
+import { registerCheckInRoutes } from './checkin/routes.js';
 import { registerCancellationSettlement } from './settlement/register.js';
 
 export interface AppDeps {
@@ -70,5 +71,6 @@ function registerRoutes(app: FastifyInstance, db: Db, config: Config, ext: Event
   registerEventOrganizerRoutes(app, db, ext);
   registerTicketRoutes(app, db, ext, config);
   registerPartnerApi(app, db, config);
+  registerCheckInRoutes(app, db, ext);
   registerCancellationSettlement(ext);
 }
