@@ -1,4 +1,14 @@
 <h1>Vitrine</h1>
 <% if (events.length === 0) { %>
   <p>Nenhum evento à venda no momento.</p>
+<% } else { %>
+  <ul class="showcase">
+    <% events.forEach(function (e) { %>
+      <li class="event-card">
+        <h2><a href="/events/<%= e.id %>"><%= e.name %></a></h2>
+        <p><span class="event-date"><%= fmt.dateTime(e.starts_at) %></span> · <span class="event-venue"><%= e.venue %></span></p>
+        <p class="event-price"><%= fmt.money(e.price_cents) %></p>
+      </li>
+    <% }) %>
+  </ul>
 <% } %>

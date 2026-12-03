@@ -40,7 +40,14 @@ Pré-requisitos no host: Docker (com Compose v2), Git e Node.js LTS. Todo o rest
 - IDs em texto com prefixo: `newId('evt')` → `evt_k3f9q2m7xw4a`.
 - Sessão: `request.user` (`{ id, name, email, role }` ou `null`); guardas `requireOrganizer` e `requireParticipant` (`src/auth/guards.ts`) como `preHandler`.
 - Mensagens entre redirecionamentos: `setFlash(reply, msg)`.
-- Testes: `tests/**/*.test.ts`, helpers em `tests/helpers/app.ts` (`buildTestApp`, `resetDb`, `createUser`, `loginAs`, `cookieHeader`).
+- Eventos (`src/events/`): leia e altere eventos só pelo serviço (`createEvent`, `updateEvent`, `publishEvent`, `cancelEvent`) e pelas consultas de `repository.ts` (`findOwnedEvent`, `findPublicEvent`, `listShowcaseEvents`). `events.occupied_seats` (pendentes + confirmados) é o contador de vagas; o banco garante `0 ≤ occupied_seats ≤ capacity`.
+- **Pontos de extensão das páginas de evento** (`src/events/extensions.ts`): `registerRoutes(app, db, ext)` recebe `ext` e cada feature se pluga sem editar os arquivos da F02:
+  - `ext.publicEventSections.push({ id, order, template, load })` → seção em `/events/{id}` (compra, F03);
+  - `ext.managementSections.push({ id, order, template, load })` → seção na página de gestão `/organizer/events/{id}` (check-in F05, painel F07);
+  - `ext.cancellationHooks.push(async (trx, event) => …)` → roda na mesma transação do cancelamento, depois do status `cancelled`; se lançar erro, o cancelamento inteiro é desfeito (acerto dos ingressos, F06).
+  - `template` é um caminho sob `src/views`, renderizado com `{ event, user, fmt, ...await load(ctx), ...sectionData[id] }`. Para responder a um POST da sua seção, use `loadOwnedEventOr404(db, request, reply)` + `renderManagePage({ ..., sectionData })` (`src/events/manage-page.ts`) ou `renderPublicEventPage` (`src/events/public-routes.ts`).
+- Datas digitadas em `datetime-local` são `America/Sao_Paulo` com offset fixo `-03:00` (`src/events/time.ts`: `parseLocalDateTime`, `toLocalInputValue`, `toIsoWithOffset`).
+- Testes: `tests/**/*.test.ts`, helpers em `tests/helpers/app.ts` (`buildTestApp({ extensions? })`, `resetDb`, `createUser`, `loginAs`, `cookieHeader`) e `tests/helpers/events.ts` (`createEvent`, `eventForm`, `futureLocal`).
 
 ## Fluxo de desenvolvimento (SDD)
 

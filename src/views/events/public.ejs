@@ -1,0 +1,10 @@
+<p><a href="/">← Vitrine</a></p>
+<h1><%= event.name %></h1>
+<table class="event-details">
+  <tr><th>Data e hora</th><td><%= fmt.dateTime(event.starts_at) %></td></tr>
+  <tr><th>Local</th><td><%= event.venue %></td></tr>
+  <tr><th>Preço</th><td><%= fmt.money(event.price_cents) %></td></tr>
+</table>
+<% sections.forEach(function (html) { %>
+  <%- html %>
+<% }) %>

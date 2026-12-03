@@ -6,7 +6,6 @@ import ejs from 'ejs';
 import type { Config } from './config.js';
 import type { Db } from './db/database.js';
 import { registerHealthRoutes } from './routes/health.js';
-import { registerHomeRoutes } from './routes/home.js';
 import { registerSessions } from './auth/sessions.js';
 import { registerAuthRoutes } from './auth/routes.js';
 import { registerFlash } from './web/flash.js';
@@ -14,6 +13,7 @@ import { fmt } from './web/format.js';
 import { VIEWS_DIR } from './web/views.js';
 import { createEventExtensions, type EventExtensions } from './events/extensions.js';
 import { registerEventOrganizerRoutes } from './events/organizer-routes.js';
+import { registerEventPublicRoutes } from './events/public-routes.js';
 import { registerMyTicketsPlaceholder } from './tickets/placeholder.js';
 
 export interface AppDeps {
@@ -63,7 +63,7 @@ export async function buildApp({ db, config, logger = false, extensions }: AppDe
  */
 function registerRoutes(app: FastifyInstance, db: Db, ext: EventExtensions): void {
   registerHealthRoutes(app, db);
-  registerHomeRoutes(app, db);
+  registerEventPublicRoutes(app, db, ext);
   registerAuthRoutes(app, db);
   registerEventOrganizerRoutes(app, db, ext);
   registerMyTicketsPlaceholder(app);
