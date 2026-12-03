@@ -1,7 +1,11 @@
 import type { FastifyInstance, FastifyReply } from 'fastify';
 import type { Config } from '../config.js';
 import type { Db } from '../db/database.js';
+import { listShowcaseEvents } from '../events/repository.js';
+import { purchaseTicket } from '../tickets/purchase.js';
 import { isValidPartnerKey } from './auth.js';
+import { parsePurchaseBody } from './schemas.js';
+import { toPartnerEvent, toPartnerTicket } from './serializers.js';
 
 export const PARTNER_PREFIX = '/api/partner';
 export const JSON_CONTENT_TYPE = 'application/json; charset=utf-8';
@@ -59,6 +63,51 @@ export function registerPartnerApi(app: FastifyInstance, db: Db, config: Config)
   );
 }
 
-function registerPartnerRoutes(_api: FastifyInstance, _db: Db, _config: Config): void {
-  // Routes are added in phase 2 (spec §5).
+function registerPartnerRoutes(api: FastifyInstance, db: Db, config: Config): void {
+  // Published (not cancelled) events, the same query as the showcase (R02, R05).
+  api.get('/events', async (_request, reply) => {
+    const events = await listShowcaseEvents(db);
+    return sendJson(reply, 200, events.map(toPartnerEvent));
+  });
+
+  // Order after the key: invalid body (422) → event not on sale (404) → sold out (409).
+  api.post<{ Params: { eventId: string } }>('/events/:eventId/purchases', async (request, reply) => {
+    const body = parsePurchaseBody(request.body);
+    if (!body.ok) return sendError(reply, 422, PARTNER_ERRORS.invalidRequest);
+
+    // The single purchase path, shared with the showcase (AGENTS.md, rule 5).
+    const result = await purchaseTicket(
+      db,
+      {
+        eventId: request.params.eventId,
+        buyer: { email: body.data.buyerEmail },
+        channel: 'partner',
+        cardNumber: body.data.cardNumber,
+      },
+      { delayScale: config.GATEWAY_DELAY_SCALE },
+    );
+    if (result.ok) {
+      return sendJson(reply, 202, { ticketId: result.ticket.id, code: result.ticket.code, status: result.ticket.status });
+    }
+    switch (result.reason) {
+      case 'sold_out':
+        return sendError(reply, 409, PARTNER_ERRORS.soldOut);
+      case 'event_not_available':
+        return sendError(reply, 404, PARTNER_ERRORS.eventNotAvailable);
+      case 'invalid_card':
+        // Already rejected by the body validation; kept for exhaustiveness.
+        return sendError(reply, 422, PARTNER_ERRORS.invalidRequest);
+    }
+  });
+
+  // Tickets of any channel (R09).
+  api.get<{ Params: { ticketId: string } }>('/tickets/:ticketId', async (request, reply) => {
+    const ticket = await db
+      .selectFrom('tickets')
+      .select(['id', 'code', 'event_id', 'status', 'checked_in_at'])
+      .where('id', '=', request.params.ticketId)
+      .executeTakeFirst();
+    if (!ticket) return sendError(reply, 404, PARTNER_ERRORS.ticketNotFound);
+    return sendJson(reply, 200, toPartnerTicket(ticket));
+  });
 }
